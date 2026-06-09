@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .formulario-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .formulario-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Utilizando CSS Grid para a disposição dos campos */
+        .grid-campos {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 15px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .campo input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .campo input:focus {
+            border-color: #0066cc;
+        }
+
+        /* Botão centralizado com Flexbox */
+        .container-botao {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .botao-enviar {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .botao-enviar:hover {
+            background-color: #0052a3;
+        }
+
+        /* Responsividade: em telas maiores vira grid de 2 colunas */
+        @media (min-width: 768px) {
+            .grid-campos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .campo.full-width {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="formulario-container">
+        <h2>Formulário de Cadastro</h2>
+        <form action="#" method="POST">
+            <div class="grid-campos">
+                <div class="campo full-width">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                </div>
+
+                <div class="campo">
+                    <label for="cpf">CPF:</label>
+                    <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00">
+                </div>
+
+                <div class="campo">
+                    <label for="data-nascimento">Data de Nascimento:</label>
+                    <input type="date" id="data-nascimento" name="data_nascimento" required>
+                </div>
+
+                <div class="campo">
+                    <label for="nome-pai">Nome do Pai:</label>
+                    <input type="text" id="nome-pai" name="nome_pai" placeholder="Digite o nome do pai">
+                </div>
+
+                <div class="campo">
+                    <label for="nome-mae">Nome da Mãe:</label>
+                    <input type="text" id="nome-mae" name="nome_mae" placeholder="Digite o nome da mãe">
+                </div>
+
+                <div class="campo">
+                    <label for="rua">Rua:</label>
+                    <input type="text" id="rua" name="rua" required placeholder="Nome da rua">
+                </div>
+
+                <div class="campo">
+                    <label for="numero">Número:</label>
+                    <input type="text" id="numero" name="numero" required placeholder="Número da casa">
+                </div>
+
+                <div class="campo">
+                    <label for="bairro">Bairro:</label>
+                    <input type="text" id="bairro" name="bairro" required placeholder="Nome do bairro">
+                </div>
+
+                <div class="campo">
+                    <label for="cep">CEP:</label>
+                    <input type="text" id="cep" name="cep" required placeholder="00000-000">
+                </div>
+
+                <div class="campo">
+                    <label for="estado">Estado:</label>
+                    <input type="text" id="estado" name="estado" required placeholder="Ex: RS ou São Paulo">
+                </div>
+            </div>
+
+            <div class="container-botao">
+                <button type="submit" class="botao-enviar">Enviar Cadastro</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
